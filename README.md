@@ -1,60 +1,113 @@
+<div align="center">
+
 # dsh-token-usage
 
-将 DeepSeek Harness 会话界面底部的 Token 用量信息，以更美观、更清晰的方式展示的 Web UI 插件。
+**A clearer, prettier token-usage bar for the DeepSeek Harness web UI.**
 
-## 它做什么
+[![GitHub stars](https://img.shields.io/github/stars/hashdiana/dsh-token-usage?style=flat-square&logo=github)](https://github.com/hashdiana/dsh-token-usage/stargazers)
+[![License: MIT](https://img.shields.io/github/license/hashdiana/dsh-token-usage?style=flat-square&color=4EAA25)](https://github.com/hashdiana/dsh-token-usage/blob/main/LICENSE)
+[![DSH Plugin](https://img.shields.io/badge/DSH%20Plugin-topic-3178C6?style=flat-square)](https://github.com/topics/dsh-plugin)
 
-默认的 Web 界面在输入框下方只有一行挤在一起的纯文本统计。本插件用视觉化的 **用量条** 取代它（`conversation.composer.dock` 插槽中 id 为 `stats` 的条目，以 `priority: -1` 遮蔽），展示：
+🌐 [中文](README_CN.md) · English
 
-- **上下文占用**：当前上下文已用 / 窗口容量 + 细进度条，按占用率变色（<50% 绿 / <80% 黄 / ≥80% 红）
-- **Token 用量**：输入（含缓存读取/写入/未命中三段分解）、输出、缓存命中率
-- **速度**：解码吞吐（tok/s）与平均首字延迟（TTFT）
-- 点击用量条展开 **明细面板**：上下文占用与构成（系统提示/工具/对话）、输入构成堆叠条、会话轮次/步数与模型/工具耗时
+</div>
 
-数据全部来自官方持久投影（`tokenUsage`、`contextPressure`、`contextBreakdown`、`sessionStats`），窗口折叠仅在投影缺失时兜底；样式只使用 `--dsw-*` 主题变量，自动适配明暗主题。无任何数据时整行自动隐藏。
+The shipped DeepSeek Harness web UI squeezes token usage into one cramped line of text under the composer. **dsh-token-usage replaces it** with a glanceable chip bar plus a details panel with the full breakdown — and it follows your theme, light or dark.
 
-## 安装
+🎯 Token usage shouldn't have to be decoded — it should be readable at a glance.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [Highlights](#highlights)
+- [What it shows](#what-it-shows)
+- [Install](#install)
+- [Uninstall / Disable](#uninstall--disable)
+- [Build & develop](#build--develop)
+- [How it works](#how-it-works)
+- [License](#license)
+
+</details>
+
+## Highlights
+
+- **Context at a glance** — a thin occupancy bar that turns green → amber → red as you fill the context window.
+- **Input, output, and cache, separated** — billed input splits into cache-read / cache-write / uncached, with the cache-hit rate shown up front.
+- **Speed where you need it** — decode throughput (`tok/s`) and average first-token latency (TTFT) right on the bar.
+- **A details panel on click** — context composition (system / tools / messages), a stacked input split, and session turn / step / model / tool time.
+- **Natural edge fades** — the panel's top and bottom edges fade and blur while there's more to scroll, and vanish at the ends.
+- **Theme-adaptive and bilingual** — styled only with `--dsw-*` tokens (light/dark), shipped in Chinese and English.
+
+## What it shows
+
+The bar under the composer:
+
+```
+[ 上下文 ▓▓▓░░ 18% ] [ ● 输入 12.7K ] [ ● 输出 3.2K ] [ ● 命中率 66% ] [ 9.9 tok/s ] [ TTFT 1.8s ]
+```
+
+| Chip | Meaning |
+|---|---|
+| Context | Used / window tokens, with a color-coded occupancy bar |
+| Input | Total billed input (cache read + cache write + uncached) |
+| Output | Provider-reported output tokens |
+| Hit rate | Cache-read share of billed input |
+| tok/s | Decode throughput over usage-reporting steps |
+| TTFT | Average first-token latency |
+
+Clicking the bar opens a panel with context occupancy + composition, the input-split stack, throughput / TTFT, and session counts. The whole line hides itself when there is no data yet.
+
+## Install
+
+**From GitHub (recommended):**
 
 ```sh
-# 本地目录
-npx -p @deepseek-ai/dsh dsh plugin --profile web add <本仓库路径>
-
-# GitHub 仓库（仓库需包含构建产物 lib/，见下文“构建与分发”）
 npx -p @deepseek-ai/dsh dsh plugin --profile web add github:hashdiana/dsh-token-usage
 ```
 
-安装后重启目标 profile：
+**From a local checkout:**
+
+```sh
+npx -p @deepseek-ai/dsh dsh plugin --profile web add <path-to-this-repo>
+```
+
+Then restart the profile:
 
 ```sh
 dsh web
 ```
 
-卸载后重启即可恢复默认 stats 行。
+> The Git path ships the built `lib/` (see Build & develop), so no build script runs at install time.
 
-## 验证
+## Uninstall / Disable
 
-```sh
-dsh --profile web --dump-config   # 应出现 `# == dsh-token-usage` 层及其 insert 行
+Temporarily disable without uninstalling — add to `$DSH_HOME/profiles/web/cordis.patch.yml`:
+
+```yaml
+- id: dsh-token-usage
+  disabled: true
 ```
 
-浏览器中打开会话，输入框下方的胶囊用量条即为本插件；点击展开明细面板，Escape 或点击面板外关闭。
+Restart `dsh web`; the default stats line returns. Remove those lines to re-enable.
 
-## 构建与分发
+## Build & develop
 
 ```sh
 pnpm install
 pnpm typecheck   # tsc -b
-pnpm build       # tsc -b + tsdown（产出 lib/index.js 与 lib/client.js 双半）
-pnpm test        # vitest：纯函数折叠、locale 配对、jsdom 渲染、slot 注册/销毁/重载
+pnpm build       # tsc -b + tsdown → lib/index.js (host) + lib/client.js (browser)
+pnpm test        # vitest: folds, locale parity, jsdom render, slot registration/dispose
 ```
 
-`tsdown.config.ts` 使用从官方 `packages/client/tsdown.client.ts` 裁剪的构建助手：client bundle 以 `window.__ModuleLoader__.load({ id, factory })` 形式产出，CSS Modules 经 lightningcss 哈希并注入 `<style data-plugin="dsh-token-usage">`，且带 client bundle 纯度门（跨插件值导入会在构建期报错）。
+The client bundle is emitted as `window.__ModuleLoader__.load({ id, factory })`; CSS Modules are hashed by lightningcss and injected as a `<style data-plugin="dsh-token-usage">` tag. **Commit `lib/`** — Git installs consume the built output, not `src/`.
 
-**Git 分发**：本仓库采用官方备选路径——把 `lib/`（含 `lib/client.js` 与类型声明）提交进 Git，用户安装时不执行任何脚本。改动源码后需重新 `pnpm build` 并提交产物。
+## How it works
 
-## 技术要点
+- **Pure client plugin** — the host half is an empty `apply()`; the browser half ships via `exports["./client"]`.
+- **Slot** — registers into `conversation.composer.dock` (cell `id: "stats"`, `priority: -1`), shadowing the shipped text line; the registration is withdrawn with the plugin fiber.
+- **Data** — reads the durable projections `tokenUsage`, `contextPressure`, `contextBreakdown`, and `sessionStats`; a window fold serves only as the no-projection fallback.
+- **Locale** — owns the `tokenUsage` namespace, Chinese and English.
 
-- **运行面**：纯 client UI 插件；host 半只是空 `apply()`，使插件出现在 host Loader 与 `dsh.client` 名册中。
-- **插槽**：`conversation.composer.dock`（ui-conversation 声明），通过 `ctx.slots.inject` 等待声明后注册；同一 cell（`id: 'stats'`）以更低 priority 遮蔽官方文本行，fiber dispose 时注册随之撤销。
-- **Locale**：自有 `tokenUsage` 命名空间，zh/en 双语字典经 `ctx.locale.register` 注册，键集合以 zh 为源、编译期校验 en 完整。
-- **投影**：`tokenUsage` / `contextPressure` / `contextBreakdown`（token-meter）与 `sessionStats`（session-stats）通过 `SessionProjectionMap` 类型合并；`useProjection` 是框架标准 kit 的第五个 hook 位。
+## License
+
+[MIT](LICENSE)
