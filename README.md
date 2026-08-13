@@ -16,9 +16,22 @@ The shipped DeepSeek Harness web UI squeezes token usage into one cramped line o
 
 🎯 Token usage shouldn't have to be decoded — it should be readable at a glance.
 
+## Screenshots
+
+<p align="center">
+  <img src="p1.png" alt="dsh-token-usage bar under the composer" height="260">
+</p>
+<p align="center"><em>The token-usage bar under the composer.</em></p>
+
+<p align="center">
+  <img src="p2.png" alt="dsh-token-usage details panel" height="340">
+</p>
+<p align="center"><em>The details panel — click the bar to open it.</em></p>
+
 <details>
 <summary><b>Contents</b></summary>
 
+- [Screenshots](#screenshots)
 - [Highlights](#highlights)
 - [What it shows](#what-it-shows)
 - [Install](#install)

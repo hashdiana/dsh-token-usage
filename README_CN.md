@@ -16,9 +16,22 @@ DeepSeek Harness 的 Web 界面默认只在输入框下方用一行挤在一起�
 
 🎯 Token 用量不该靠猜，应该一眼就读懂。
 
+## 截图
+
+<p align="center">
+  <img src="p1.png" alt="输入框下方的 Token 用量条" height="260">
+</p>
+<p align="center"><em>输入框下方的 Token 用量条</em></p>
+
+<p align="center">
+  <img src="p2.png" alt="点击用量条展开的明细面板" height="340">
+</p>
+<p align="center"><em>点击用量条展开的明细面板</em></p>
+
 <details>
 <summary><b>目录</b></summary>
 
+- [截图](#截图)
 - [亮点](#亮点)
 - [展示内容](#展示内容)
 - [安装](#安装)
