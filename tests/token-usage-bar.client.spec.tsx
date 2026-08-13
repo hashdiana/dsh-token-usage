@@ -62,6 +62,8 @@ describe('TokenUsageBar', () => {
     const bar = screen.getByRole('button', { name: 'Toggle token usage details' })
     fireEvent.click(bar)
     const panel = screen.getByRole('region', { name: 'Token usage' })
+    // Edge fades render hidden when the panel content is not scrollable.
+    expect(panel.querySelectorAll('[data-visible]')).toHaveLength(0)
     expect(panel.textContent).toContain('23K / 128K')
     expect(panel.textContent).toContain('Output')
     expect(panel.textContent).toContain('Throughput')

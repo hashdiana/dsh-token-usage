@@ -133,6 +133,41 @@
   padding: 12px;
 }
 
+/* Edge fades: a soft panel-background-to-transparent gradient over the top /
+   bottom edge, shown only while there is more content to scroll that way. */
+.fadeTop,
+.fadeBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.fadeTop {
+  top: 0;
+  background: linear-gradient(to bottom, var(--dsw-specific-menu), transparent);
+}
+
+.fadeBottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--dsw-specific-menu), transparent);
+}
+
+.fadeTop[data-visible],
+.fadeBottom[data-visible] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fadeTop,
+  .fadeBottom {
+    transition: none;
+  }
+}
+
 .panelTitle {
   display: flex;
   align-items: baseline;

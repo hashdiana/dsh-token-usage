@@ -11,7 +11,7 @@
  * @module dsh-token-usage/client/TokenUsageBar
  */
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ConversationSnapshot } from '@deepseek-ai/dsh-client-runtime/client'
 import type { UseProjection } from '@deepseek-ai/dsh-client-runtime/client'
 import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots'
@@ -72,6 +72,24 @@ export function TokenUsageBar({ session, useProjection, t }: TokenUsageBarProps)
 
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [fadeTop, setFadeTop] = useState(false)
+  const [fadeBottom, setFadeBottom] = useState(false)
+
+  // Edge fades: show a top/bottom gradient only while the panel can scroll in
+  // that direction. Runs after each render (content size may have changed) and
+  // on every scroll; setting an unchanged boolean bails out of re-rendering.
+  useLayoutEffect(() => {
+    const el = scrollRef.current
+    if (el === null) return
+    const update = () => {
+      setFadeTop(el.scrollTop > 1)
+      setFadeBottom(el.scrollTop + el.clientHeight < el.scrollHeight - 1)
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    return () => { el.removeEventListener('scroll', update) }
+  })
 
   // Close on outside pointer-down or Escape while the panel is open; the
   // listeners ride the fiber's React tree and are removed on unmount.
@@ -174,7 +192,7 @@ export function TokenUsageBar({ session, useProjection, t }: TokenUsageBarProps)
       </button>
       {open && (
         <div className={css.panel} role="region" aria-label={t('panel.title')}>
-          <div className={css.panelScroll}>
+          <div className={css.panelScroll} ref={scrollRef}>
             <div className={css.panelTitle}>
               <span>{t('panel.title')}</span>
               {occupancy !== null && <span className={css.panelPercent}>{occupancy.percent}%</span>}
@@ -296,6 +314,8 @@ export function TokenUsageBar({ session, useProjection, t }: TokenUsageBarProps)
             </div>
           )}
           </div>
+          <div className={css.fadeTop} data-visible={fadeTop || undefined} aria-hidden="true" />
+          <div className={css.fadeBottom} data-visible={fadeBottom || undefined} aria-hidden="true" />
         </div>
       )}
     </div>
