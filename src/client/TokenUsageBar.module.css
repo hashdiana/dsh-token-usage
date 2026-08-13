@@ -151,15 +151,14 @@
 
 .fadeTop {
   top: 0;
-  /* Blur strength falls off toward the center (gradient blur). */
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
-  mask-image: linear-gradient(to bottom, black, transparent);
+  /* Color falloff keeps the fade visible even where backdrop-filter is
+     unsupported; the blur adds frosting on top in the semi-transparent band. */
+  background: linear-gradient(to bottom, var(--dsw-specific-menu), transparent);
 }
 
 .fadeBottom {
   bottom: 0;
-  -webkit-mask-image: linear-gradient(to top, black, transparent);
-  mask-image: linear-gradient(to top, black, transparent);
+  background: linear-gradient(to top, var(--dsw-specific-menu), transparent);
 }
 
 .fadeTop[data-visible],
