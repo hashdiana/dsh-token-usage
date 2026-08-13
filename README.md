@@ -20,7 +20,7 @@
 npx -p @deepseek-ai/dsh dsh plugin --profile web add <本仓库路径>
 
 # GitHub 仓库（仓库需包含构建产物 lib/，见下文“构建与分发”）
-npx -p @deepseek-ai/dsh dsh plugin --profile web add github:<owner>/dsh-token-usage
+npx -p @deepseek-ai/dsh dsh plugin --profile web add github:hashdiana/dsh-token-usage
 ```
 
 安装后重启目标 profile：

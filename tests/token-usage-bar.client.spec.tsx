@@ -52,7 +52,7 @@ describe('TokenUsageBar', () => {
     expect(bar.textContent).toContain('12.7K')
     expect(bar.textContent).toContain('output')
     expect(bar.textContent).toContain('3.2K')
-    expect(bar.textContent).toContain('cache 66%')
+    expect(bar.textContent).toContain('hit rate 66%')
     expect(bar.textContent).toContain('9.9 tok/s')
     expect(bar.textContent).toContain('TTFT 1.8s')
   })

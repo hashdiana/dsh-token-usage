@@ -10,7 +10,7 @@ export declare const zh: {
     readonly 'bar.context': "上下文";
     readonly 'bar.input': "输入";
     readonly 'bar.output': "输出";
-    readonly 'bar.cacheHit': "缓存 {percent}%";
+    readonly 'bar.cacheHit': "命中率 {percent}%";
     readonly 'bar.throughput': "{tps} tok/s";
     readonly 'bar.ttft': "TTFT {duration}";
     readonly 'panel.title': "Token 用量明细";
