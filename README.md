@@ -53,11 +53,7 @@ The shipped DeepSeek Harness web UI squeezes token usage into one cramped line o
 
 ## What it shows
 
-The bar under the composer:
-
-```
-[ context ▓▓▓░░ 18% ] [ ● input 12.7K ] [ ● output 3.2K ] [ ● hit rate 66% ] [ 9.9 tok/s ] [ TTFT 1.8s ]
-```
+The bar under the composer shows these chips, left to right:
 
 | Chip | Meaning |
 |---|---|
