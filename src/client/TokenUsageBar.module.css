@@ -144,16 +144,22 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 160ms ease;
+  /* Real Gaussian blur of whatever scrolls beneath the edge strip. */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .fadeTop {
   top: 0;
-  background: linear-gradient(to bottom, var(--dsw-specific-menu) 0%, var(--dsw-specific-menu) 30%, transparent 100%);
+  /* Blur strength falls off toward the center (gradient blur). */
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  mask-image: linear-gradient(to bottom, black, transparent);
 }
 
 .fadeBottom {
   bottom: 0;
-  background: linear-gradient(to top, var(--dsw-specific-menu) 0%, var(--dsw-specific-menu) 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black, transparent);
+  mask-image: linear-gradient(to top, black, transparent);
 }
 
 .fadeTop[data-visible],
