@@ -140,7 +140,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  height: 16px;
+  height: 32px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 160ms ease;
@@ -148,12 +148,12 @@
 
 .fadeTop {
   top: 0;
-  background: linear-gradient(to bottom, var(--dsw-specific-menu), transparent);
+  background: linear-gradient(to bottom, var(--dsw-specific-menu) 0%, var(--dsw-specific-menu) 30%, transparent 100%);
 }
 
 .fadeBottom {
   bottom: 0;
-  background: linear-gradient(to top, var(--dsw-specific-menu), transparent);
+  background: linear-gradient(to top, var(--dsw-specific-menu) 0%, var(--dsw-specific-menu) 30%, transparent 100%);
 }
 
 .fadeTop[data-visible],
