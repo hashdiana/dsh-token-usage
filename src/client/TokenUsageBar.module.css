@@ -47,7 +47,8 @@
   padding: 1px 8px;
   border: 1px solid var(--dsw-alias-border-l1);
   border-radius: 999px;
-  background: var(--dsw-alias-bg-layer-1);
+  /* Match the sidebar fill so the bar sits in the same surface family. */
+  background: var(--dsw-specific-sidebar-fill);
   color: var(--dsw-alias-label-secondary);
   white-space: nowrap;
 }
@@ -115,7 +116,8 @@
   overflow: hidden;
   border: 1px solid var(--dsw-alias-border-inverted);
   border-radius: 12px;
-  background: var(--dsw-specific-menu);
+  /* Match the sidebar fill so the panel sits in the same surface family. */
+  background: var(--dsw-specific-sidebar-fill);
   box-shadow: var(--dsw-shadow-lv3);
   color: var(--dsw-alias-label-secondary);
   font-size: 12px;
@@ -153,12 +155,12 @@
   top: 0;
   /* Color falloff keeps the fade visible even where backdrop-filter is
      unsupported; the blur adds frosting on top in the semi-transparent band. */
-  background: linear-gradient(to bottom, var(--dsw-specific-menu), transparent);
+  background: linear-gradient(to bottom, var(--dsw-specific-sidebar-fill), transparent);
 }
 
 .fadeBottom {
   bottom: 0;
-  background: linear-gradient(to top, var(--dsw-specific-menu), transparent);
+  background: linear-gradient(to top, var(--dsw-specific-sidebar-fill), transparent);
 }
 
 .fadeTop[data-visible],
